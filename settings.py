@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'channels',
 ]
 
 MIDDLEWARE = [
@@ -67,10 +68,15 @@ TEMPLATES = [
     },
 ]
 
-ASGI_APPLICATION = "project.asgi.application"
+ASGI_APPLICATION = "chatproject.asgi.application"
 
+# Optional: channel layer for in-memory messaging (development)
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    }}
 
-# Database
+# Database 
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 DATABASES = {
